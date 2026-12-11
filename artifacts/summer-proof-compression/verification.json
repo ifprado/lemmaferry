@@ -36,5 +36,27 @@
       "test": 799
     },
     "negative_control_rejected": true
+  },
+  "pretrained_search": {
+    "graphs": 96,
+    "submitted_paths_checked": 768,
+    "distinct_proposals": 333,
+    "search_scores_checked": 8,
+    "lean": {
+      "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "declarations_sha256": "55d1785a52c62f489763d8a4de6ce0fbcd39da97d310743b49ef6a0a9a54a322",
+      "graphs": 96,
+      "certificates": 382,
+      "zero_axiom_certificates_by_split": {
+        "test": 382
+      },
+      "trace_certificates_by_split": {
+        "test": 214
+      },
+      "extra_path_submissions_by_split": {
+        "test": 333
+      },
+      "negative_control_rejected": true
+    }
   }
 }

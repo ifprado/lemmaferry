@@ -1,0 +1,94 @@
+{
+  "study": "exploratory-frozen-proof-search",
+  "model": "Qwen/Qwen2.5-Math-1.5B",
+  "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "seed": 7,
+  "attempts_per_graph_per_arm": 4,
+  "temperature": 1.0,
+  "runtime": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "device": "mps",
+    "dtype": "torch.bfloat16",
+    "batch_size": 12,
+    "padded_cache_train_fixture_checked": true
+  },
+  "plan_sha256": "975137cc60b5a80423f5c8b47704c1c1f3b7f4ff1a58045bec56e375b37893bf",
+  "source_sha256": "2ad06e6c270b90166ba610ec178b3adb806ce49c893def839d17c6e2f957f01a",
+  "predictions_sha256": "782beaa75d9f2f7565ebc98c0de6d1c8539d6e71ac7d253ca6c456490c760cb3",
+  "oracle": {
+    "graphs": 96,
+    "mean_edges": 3.4375,
+    "mean_bits": 14.75
+  },
+  "scores": {
+    "qwen_math": {
+      "1": {
+        "optimal_count": 2,
+        "improved_count": 15,
+        "mean_edges": 6.75,
+        "mean_bits": 28.0
+      },
+      "2": {
+        "optimal_count": 4,
+        "improved_count": 33,
+        "mean_edges": 6.354166666666667,
+        "mean_bits": 26.416666666666668
+      },
+      "3": {
+        "optimal_count": 5,
+        "improved_count": 40,
+        "mean_edges": 6.177083333333333,
+        "mean_bits": 25.708333333333332
+      },
+      "4": {
+        "optimal_count": 8,
+        "improved_count": 50,
+        "mean_edges": 5.916666666666667,
+        "mean_bits": 24.666666666666668
+      }
+    },
+    "uniform": {
+      "1": {
+        "optimal_count": 28,
+        "improved_count": 87,
+        "mean_edges": 4.75,
+        "mean_bits": 20.0
+      },
+      "2": {
+        "optimal_count": 45,
+        "improved_count": 93,
+        "mean_edges": 4.25,
+        "mean_bits": 18.0
+      },
+      "3": {
+        "optimal_count": 58,
+        "improved_count": 96,
+        "mean_edges": 3.96875,
+        "mean_bits": 16.875
+      },
+      "4": {
+        "optimal_count": 63,
+        "improved_count": 96,
+        "mean_edges": 3.84375,
+        "mean_bits": 16.375
+      }
+    }
+  },
+  "lean": {
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "declarations_sha256": "55d1785a52c62f489763d8a4de6ce0fbcd39da97d310743b49ef6a0a9a54a322",
+    "graphs": 96,
+    "certificates": 382,
+    "zero_axiom_certificates_by_split": {
+      "test": 382
+    },
+    "trace_certificates_by_split": {
+      "test": 214
+    },
+    "extra_path_submissions_by_split": {
+      "test": 333
+    },
+    "negative_control_rejected": true
+  }
+}

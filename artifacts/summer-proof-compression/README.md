@@ -2,6 +2,8 @@
 
 On 256 previously unseen implication graphs, learned search reduced the average proof from 29.00 to 14.21 bits in eight proposals. The independently computed minimum averaged 14.08 bits. A small English reader answered questions about a supplied proof almost as accurately from its translated vector as from the proof in English. A frozen pretrained general language model scored near chance with either input. [Protocol](../../experiments/summer/PROTOCOL.md) · [Full results](results.json) · [Verification](verification.json)
 
+![Shortest-proof fraction by proposal budget, and accuracy of each task-trained reader seed under four input conditions.](study-results.png)
+
 ## What proof complexity means here
 
 There are eight atomic propositions, one starting fact and a fixed list of implication hypotheses. A proof applies hypotheses along a path to the goal. Given the graph and the source, each application is encoded by a continuation bit and three bits naming the destination. A final zero bit ends the proof. Every codeword can be parsed unambiguously and no complete codeword is a prefix of another. A proof with k applications therefore costs **4k + 1 bits**. Since all edges cost the same, breadth-first search gives the exact minimum in this certificate language. The cost excludes the shared hypotheses and the model and measures encoded proof length. It makes no claim about Kolmogorov complexity, intrinsic difficulty, or shortest proofs in all of Lean.
@@ -20,6 +22,12 @@ A 56-parameter neural network learns next-edge preferences from branching decisi
 | Learned, mean proof bits | 15.45 | 15.02 | 14.57 | **14.21** |
 
 The learned policy reached the exact optimum on 248, 246 and 251 of 256 graphs for seeds 7, 19 and 31. The learned-minus-uniform difference was 18.1 percentage points after eight proposals (95% graph-bootstrap interval 15.0 to 21.4). As a worked example, graph `8a77e33a…` began with the route 6–0–2–7–5–3–1–4. The first three proposals shortened it to 6–7–5–3–1–4, then 6–7–5–3–4, then 6–5–3–4. The same theorem thus has admitted proofs costing 29, 21, 17 and 13 bits. Lean 4.35.0 checked 3,772 distinct certificates across the generated traces and the accepted search improvements, reported zero axiom dependencies, and rejected a corrupted proof. [Search decisions](search-predictions.jsonl) · [Search scores and weights](search.json)
+
+### Could a frozen mathematical LLM propose the shorter proof itself?
+
+In a separately specified follow-up, Qwen2.5-Math-1.5B read the graph, goal and current incumbent. It generated four paths for each of 96 graphs, choosing each step from the legal next vertices. A uniform sampler had the same legal choices, proposal count and random draws. After four proposals Qwen shortened 50/96 initial proofs and found the shortest on **8/96 (8.3%)**. Uniform search shortened all 96 and found the shortest on **63/96 (65.6%)**. Mean final costs were 24.67 bits for Qwen, 16.38 for uniform and 14.75 for the exact oracle, from a 29-bit starting proof.
+
+Qwen reproduced the incumbent exactly on 323 of its 384 proposals; uniform sampling did so on 97. The prompt explicitly showed the incumbent. The experiment establishes this copying behavior for the specified prompt and sampler. It does not isolate which part of the prompt caused it. Lean checked all 382 distinct reference and proposed certificates in this follow-up, including valid candidates that failed to improve the incumbent. These counts overlap the main audit and should be read separately. [Exploratory plan](../../experiments/summer/PRETRAINED_SEARCH_PLAN.md) · [Scores and Lean receipt](pretrained-search.json) · [Proposals and saved logits](pretrained-search-predictions.jsonl)
 
 ## The two-port experiment
 
@@ -65,6 +73,8 @@ The result supports proof compression inside this finite language and translatio
 
 Use Python 3.12 with the package installed from this checkout. The training environment used Python 3.12.15, NumPy 2.5.5, PyTorch 2.15.0 and Transformers 4.57.6. The Lean version and commit are in the verification receipt. The pretrained script loads the two pinned public model revisions, approximately 6 GB in total. CPU extraction uses float32, so expect device-dependent differences when retraining.
 
+Retraining seed 7 from initialization on the recorded CPU runtime reproduced both the search decisions and the small readers’ per-question predictions byte for byte.
+
 From the repository root, the published predictions and mathematical certificates can be checked without any model downloads. The bundled Lean toolchain selection applies inside the `lean` directory.
 
 ```sh
@@ -82,5 +92,12 @@ for seed in 7 19 31; do
 done
 python experiments/summer/frozen_models.py --device cpu --cache runs/summer/anchors.pt --output runs/summer/pretrained
 python experiments/summer/summarize.py --runs runs/summer --output runs/summer/report
+(cd lean && python ../experiments/summer/replay.py --output ../runs/summer/report)
+```
+
+To repeat the frozen proof-proposer follow-up after the pinned Qwen weights are available locally, run the command below from the repository root. The script uses the registered batch size of 12. Add the supplementary files to the same report directory before replaying.
+
+```sh
+(cd lean && python ../experiments/summer/pretrained_search.py --device mps --lean lean --output ../runs/summer/report)
 (cd lean && python ../experiments/summer/replay.py --output ../runs/summer/report)
 ```

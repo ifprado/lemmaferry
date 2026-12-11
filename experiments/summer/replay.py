@@ -6,12 +6,14 @@ from collections import Counter
 import hashlib
 import json
 import math
+import random
 from pathlib import Path
 import struct
 import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from lemmaferry.library import LEAN_COMMIT, PIN
 from lemmaferry.summer_proofs import is_valid_path, make_dataset, proof_bits, verify_lean
 
 
@@ -165,6 +167,108 @@ def replay_predictions(case_rows, receipts, predictions, *, frozen):
     return {"graphs": len(cases), "rows": len(rows), "arms": len(arms), "predictions_checked": len(rows) * len(arms)}
 
 
+def replay_pretrained_search(cases, receipt, predictions):
+    """Check sampled paths from stored logits and the per-step, shared random draws."""
+    arms = ("qwen_math", "uniform")
+    steps = (1, 2, 3, 4)
+    require(len(predictions) == len(cases), "missing pretrained search graph")
+    sums = {(arm, step): Counter() for arm in arms for step in steps}
+    certificates = {}
+    for graph, row in zip(cases, predictions):
+        graph_id, initial = graph["id"], graph["initial_path"]
+        require((row["id"], row["topology_id"], row["seed"], row["initial_path"], row["oracle_edges"]) ==
+                (graph_id, graph["topology_id"], 7, initial, graph["oracle_edges"]),
+                "incorrect pretrained search graph or order")
+        require(set(row["arms"]) == set(arms), "missing pretrained search arm")
+        unique = set()
+        for arm in arms:
+            incumbent = initial
+            proposals = row["arms"][arm]
+            require(len(proposals) == len(steps), "incorrect pretrained search proposal count")
+            for step, proposal in zip(steps, proposals):
+                path = proposal["path"]
+                require(type(proposal["proposal"]) is int and proposal["proposal"] == step,
+                        "incorrect pretrained search step")
+                require(isinstance(path, list) and all(type(v) is int and 0 <= v < 8 for v in path) and
+                        is_valid_path(graph["edges"], path, graph["source"], graph["target"]),
+                        "invalid submitted pretrained search path")
+                if arm == "qwen_math":
+                    require(len(proposal["scores"]) == len(path) - 1, "incorrect pretrained logit step count")
+                rng = random.Random(f"summer-frozen-search-v1/7/{graph_id}/{step}")
+                for i, (u, v) in enumerate(zip(path, path[1:])):
+                    legal = sorted(b for a, b in graph["edges"] if a == u and b not in path[:i + 1])
+                    draw = rng.random()
+                    if arm == "qwen_math":
+                        logits = proposal["scores"][i]
+                        require(len(logits) == len(legal) and
+                                all(type(x) in (int, float) and math.isfinite(x) for x in logits),
+                                "incorrect logits for legal vertices")
+                        maximum = max(logits)
+                        weights = [math.exp(x - maximum) for x in logits]
+                        threshold = draw * sum(weights)
+                        total = 0.0
+                        chosen = legal[-1]
+                        for vertex, weight in zip(legal, weights):
+                            total += weight
+                            if threshold < total:
+                                chosen = vertex
+                                break
+                    else:
+                        chosen = legal[int(draw * len(legal))]
+                    require(v == chosen, f"submitted path differs from saved policy: {graph_id}/{arm}/{step}")
+                unique.add(tuple(path))
+                if proof_bits(path) < proof_bits(incumbent):
+                    incumbent = path
+                require(proposal["incumbent"] == incumbent, "incorrect strict pretrained search incumbent")
+                n = len(incumbent) - 1
+                stat = sums[arm, step]
+                stat["optimal_count"] += n == graph["oracle_edges"]
+                stat["improved_count"] += n < len(initial) - 1
+                stat["edges"] += n
+                stat["bits"] += proof_bits(incumbent)
+        certificates[graph_id] = [list(p) for p in sorted(unique)]
+    n = len(cases)
+    scores = {}
+    for arm in arms:
+        scores[arm] = {}
+        for step in steps:
+            stat = sums[arm, step]
+            scores[arm][str(step)] = {
+                "optimal_count": stat["optimal_count"], "improved_count": stat["improved_count"],
+                "mean_edges": stat["edges"] / n, "mean_bits": stat["bits"] / n,
+            }
+    require(scores == receipt["scores"], "pretrained search score mismatch")
+    oracle = {"graphs": n, "mean_edges": sum(c["oracle_edges"] for c in cases) / n,
+              "mean_bits": sum(proof_bits(c["final_path"]) for c in cases) / n}
+    require(oracle == receipt["oracle"], "pretrained search oracle mismatch")
+    return certificates, {"graphs": n, "submitted_paths_checked": n * len(arms) * len(steps),
+                          "distinct_proposals": sum(map(len, certificates.values())),
+                          "search_scores_checked": len(arms) * len(steps)}
+
+
+def check_pretrained_lean(cases, certificates, stored, lean, skip):
+    # A stored receipt must describe exactly the candidate set replayed above.
+    # The pinned version and declaration hash are portable across architectures.
+    counts = {
+        "graphs": len(cases),
+        "trace_certificates_by_split": {"test": sum(len(c["trace"]) for c in cases)},
+        "extra_path_submissions_by_split": {"test": sum(map(len, certificates.values()))},
+        "negative_control_rejected": True,
+    }
+    distinct = sum(len(set(map(tuple, row["trace"] + certificates[row["id"]]))) for row in cases)
+    counts.update(certificates=distinct, zero_axiom_certificates_by_split={"test": distinct})
+    require(all(stored.get(key) == value for key, value in counts.items()),
+            "published pretrained search Lean receipt count mismatch")
+    require(f'version {PIN.split(":v")[-1]},' in stored["lean_version"] and LEAN_COMMIT in stored["lean_version"],
+            "incorrect published pretrained search Lean version")
+    if skip:
+        return {"status": "skipped"}
+    verified = verify_lean({"test": cases}, lean=lean, extra_paths=certificates)
+    require(set(verified) == set(stored) and all(verified[k] == stored[k] for k in verified if k != "lean_version"),
+            "published pretrained search Lean receipt differs from replay")
+    return verified
+
+
 def replay(directory, lean, skip_lean=False):
     splits = make_dataset(20261210, 1024, 128, 256)
     def load(name):
@@ -179,6 +283,25 @@ def replay(directory, lean, skip_lean=False):
                                           read_lines(directory / "frozen-predictions.jsonl"), frozen=True)
     report["lean"] = ({"status": "skipped"} if skip_lean else
                       verify_lean(splits, lean=lean, extra_paths=candidates))
+    supplement_files = [directory / name for name in ("pretrained-search.json", "pretrained-search-predictions.jsonl")]
+    if not any(path.exists() for path in supplement_files):
+        # This optional follow-up was published after the original three experiments.
+        return report
+    require(all(path.is_file() for path in supplement_files), "incomplete pretrained search supplement")
+    supplement = load("pretrained-search.json")
+    require((supplement["model"], supplement["revision"], supplement["seed"],
+             supplement["attempts_per_graph_per_arm"], supplement["temperature"]) ==
+            ("Qwen/Qwen2.5-Math-1.5B", "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2", 7, 4, 1.0),
+            "wrong pretrained search design")
+    for key, path in (("plan_sha256", Path(__file__).with_name("PRETRAINED_SEARCH_PLAN.md")),
+                      ("source_sha256", Path(__file__).with_name("pretrained_search.py")),
+                      ("predictions_sha256", supplement_files[1])):
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == supplement[key], f"pretrained search {key} mismatch")
+    test_cases = splits["test"][:96]
+    paths, audit = replay_pretrained_search(test_cases, supplement,
+                                          read_lines(directory / "pretrained-search-predictions.jsonl"))
+    audit["lean"] = check_pretrained_lean(test_cases, paths, supplement["lean"], lean, skip_lean)
+    report["pretrained_search"] = audit
     return report
 
 
