@@ -1,0 +1,153 @@
+{
+  "binding": {
+    "script": "fdfae63ad5c997962d927d563d1a6b47f605d4a466123a84d537af2bef1b325d",
+    "device": "mps",
+    "models": {
+      "formal": [
+        "Qwen/Qwen2.5-Math-1.5B",
+        "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2"
+      ],
+      "english": [
+        "Qwen/Qwen2.5-1.5B",
+        "8faed761d45a263340a0528343f099c05c9a4323"
+      ]
+    },
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "batch_size": 8,
+    "prompts": "d885e89626e25d8a79d95e3c4fa97bfe45d160fe5399d3cf91d2793f621ef66f"
+  },
+  "graphs": {
+    "train": 192,
+    "val": 32,
+    "test": 96
+  },
+  "runs": [
+    {
+      "seed": 7,
+      "n": 192,
+      "correct": {
+        "graph_only": 24,
+        "proof_text": 30,
+        "paired": 27,
+        "shuffled": 23,
+        "mean": 23,
+        "affine": 24,
+        "math_native": 18,
+        "reverse_paired": 20,
+        "reverse_shuffled": 23,
+        "reverse_mean": 23,
+        "reverse_affine": 21,
+        "math_round_trip": 19
+      },
+      "choice_nll": {
+        "graph_only": 2.1387953758239746,
+        "proof_text": 2.072871208190918,
+        "paired": 2.082251787185669,
+        "shuffled": 2.0927040576934814,
+        "mean": 2.090247869491577,
+        "affine": 2.0789520740509033,
+        "math_native": 2.1220617294311523,
+        "reverse_paired": 2.1914894580841064,
+        "reverse_shuffled": 2.181500196456909,
+        "reverse_mean": 2.182854652404785,
+        "reverse_affine": 2.1853816509246826,
+        "math_round_trip": 2.1990549564361572
+      },
+      "paired_step": 256,
+      "shuffled_step": 64,
+      "output_state_sha256": "e35ca6221b63af10194f5a77372a7775d402d23a46d182b4f035e30586fe625f"
+    },
+    {
+      "seed": 19,
+      "n": 192,
+      "correct": {
+        "graph_only": 24,
+        "proof_text": 30,
+        "paired": 25,
+        "shuffled": 23,
+        "mean": 23,
+        "affine": 24,
+        "math_native": 18,
+        "reverse_paired": 19,
+        "reverse_shuffled": 23,
+        "reverse_mean": 23,
+        "reverse_affine": 21,
+        "math_round_trip": 23
+      },
+      "choice_nll": {
+        "graph_only": 2.1387953758239746,
+        "proof_text": 2.072871208190918,
+        "paired": 2.0811851024627686,
+        "shuffled": 2.0927982330322266,
+        "mean": 2.090247869491577,
+        "affine": 2.0789520740509033,
+        "math_native": 2.1220617294311523,
+        "reverse_paired": 2.1805636882781982,
+        "reverse_shuffled": 2.18694806098938,
+        "reverse_mean": 2.182854652404785,
+        "reverse_affine": 2.1853816509246826,
+        "math_round_trip": 2.2031795978546143
+      },
+      "paired_step": 256,
+      "shuffled_step": 64,
+      "output_state_sha256": "1b1cd6123333c8d7c0e72d250beeb5f42ab32af48f6b389826b68c14688a7bdf"
+    },
+    {
+      "seed": 31,
+      "n": 192,
+      "correct": {
+        "graph_only": 24,
+        "proof_text": 30,
+        "paired": 25,
+        "shuffled": 23,
+        "mean": 23,
+        "affine": 24,
+        "math_native": 18,
+        "reverse_paired": 22,
+        "reverse_shuffled": 23,
+        "reverse_mean": 23,
+        "reverse_affine": 21,
+        "math_round_trip": 23
+      },
+      "choice_nll": {
+        "graph_only": 2.1387953758239746,
+        "proof_text": 2.072871208190918,
+        "paired": 2.082428455352783,
+        "shuffled": 2.090390682220459,
+        "mean": 2.090247869491577,
+        "affine": 2.0789520740509033,
+        "math_native": 2.1220617294311523,
+        "reverse_paired": 2.1800053119659424,
+        "reverse_shuffled": 2.1827545166015625,
+        "reverse_mean": 2.182854652404785,
+        "reverse_affine": 2.1853816509246826,
+        "math_round_trip": 2.1901695728302
+      },
+      "paired_step": 192,
+      "shuffled_step": 64,
+      "output_state_sha256": "0f206d0b1628a07bc82afabedc43175e2236b93cc691d4156179d556ab43c860"
+    }
+  ],
+  "state_sha256": {
+    "formal": {
+      "train": "cb65617d9291e5fb1a14fdd61773e6fd8a0a16673d709a30c87ec9e731acb973",
+      "val": "13ce7f275097f494da197293b95c299febcdc4ed756edfe5f12d6f4a79098eb0",
+      "test": "9e24e6ce1032ae32c8007a4d31253549279412c06991e32136fa7932715b34b7"
+    },
+    "english": {
+      "train": "1c168639de3469c6f43bb3e8e1a4190554a2ee2b8f5a3b42fb762bd5c1a37dcc",
+      "val": "b55b308650a8f19f42688b5509ad1b4783366942541eba863001ca63f2ffe129",
+      "test": "5a12d4440e59d13e17870d8b39945c6eb67e3b1a634584eaf17ac96781520fcf"
+    },
+    "graph": {
+      "train": "0d3915ebd00ae530ffde3888a12f6518e5a0b65e216996d2b3bd6792c2ac2004",
+      "val": "3d0a5cae72eefb39279f4e7c86a57986941e83e915b0146cd60d87efa86e7b57",
+      "test": "8aea2bb33244b4ba5366c075da52a9500a9d5cb1060d4a3dadec4256ae8f0871"
+    }
+  },
+  "head_sha256": {
+    "formal": "70240385ed2612f7c1f5bf08faf0cea205f519b496b02c08f20b9d6bac9169d0",
+    "english": "665a9e0c4c34d98c9403c12992f7413c2384cd28b4f237e0d90eacebdf4f4acd"
+  }
+}

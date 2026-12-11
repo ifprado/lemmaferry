@@ -8,6 +8,8 @@ The hypothesis is that constructive mathematics can supply expandable, verifiabl
 
 ## Start here
 
+- Read the [proof compression and two-port transfer results](artifacts/summer-proof-compression/README.md). This experiment measures proof length, tests whether a recipient can use a translated proof at inference, and compares the bridge with direct proof text in task-trained and frozen pretrained models.
+
 - Read the [Lean list-rewrite pilot](artifacts/list-rewrite-pilot/README.md) for a matched-budget comparison of training on four versus twelve append-tree shapes.
 - Read the [constructive learning-loop implementation](docs/constructive-loop.md), including the foundation, cumulative library, two translators, persistent recipient updates, independent evaluation, and feedback controls.
 - Use the optional [two-port swap autoencoder](docs/swap-autoencoder.md) with `--translator swap`; affine remains the default. The guide includes audited saved-vector fitting, controls, checkpoints, and two-cycle verification commands.

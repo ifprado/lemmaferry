@@ -1,0 +1,620 @@
+{
+  "data": {
+    "train": 1024,
+    "val": 128,
+    "test": 256
+  },
+  "test_oracle_initial_bits": 29.0,
+  "test_oracle_final_bits": 14.078125,
+  "search": {
+    "learned": {
+      "1": {
+        "optimal": 560,
+        "total": 768,
+        "optimal_percent": 72.91666666666666,
+        "mean_bits": 15.447916666666666
+      },
+      "2": {
+        "optimal": 619,
+        "total": 768,
+        "optimal_percent": 80.59895833333334,
+        "mean_bits": 15.020833333333334
+      },
+      "4": {
+        "optimal": 686,
+        "total": 768,
+        "optimal_percent": 89.32291666666666,
+        "mean_bits": 14.567708333333334
+      },
+      "8": {
+        "optimal": 745,
+        "total": 768,
+        "optimal_percent": 97.00520833333334,
+        "mean_bits": 14.208333333333334
+      }
+    },
+    "uniform": {
+      "1": {
+        "optimal": 220,
+        "total": 768,
+        "optimal_percent": 28.645833333333332,
+        "mean_bits": 19.5
+      },
+      "2": {
+        "optimal": 306,
+        "total": 768,
+        "optimal_percent": 39.84375,
+        "mean_bits": 17.947916666666668
+      },
+      "4": {
+        "optimal": 457,
+        "total": 768,
+        "optimal_percent": 59.505208333333336,
+        "mean_bits": 16.375
+      },
+      "8": {
+        "optimal": 606,
+        "total": 768,
+        "optimal_percent": 78.90625,
+        "mean_bits": 15.0625
+      }
+    },
+    "furthest_jump": {
+      "1": {
+        "optimal": 549,
+        "total": 768,
+        "optimal_percent": 71.484375,
+        "mean_bits": 15.40625
+      },
+      "2": {
+        "optimal": 549,
+        "total": 768,
+        "optimal_percent": 71.484375,
+        "mean_bits": 15.40625
+      },
+      "4": {
+        "optimal": 549,
+        "total": 768,
+        "optimal_percent": 71.484375,
+        "mean_bits": 15.40625
+      },
+      "8": {
+        "optimal": 549,
+        "total": 768,
+        "optimal_percent": 71.484375,
+        "mean_bits": 15.40625
+      }
+    }
+  },
+  "reader": {
+    "affine": {
+      "percent": 72.20052083333333,
+      "correct": 1109,
+      "questions": 1536,
+      "per_seed_percent": [
+        97.0703125,
+        55.078125,
+        64.453125
+      ]
+    },
+    "english_proof_text_native": {
+      "percent": 73.11197916666667,
+      "correct": 1123,
+      "questions": 1536,
+      "per_seed_percent": [
+        99.0234375,
+        55.078125,
+        65.234375
+      ]
+    },
+    "formal_native": {
+      "percent": 100.0,
+      "correct": 1536,
+      "questions": 1536,
+      "per_seed_percent": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    "mean_state": {
+      "percent": 12.825520833333334,
+      "correct": 197,
+      "questions": 1536,
+      "per_seed_percent": [
+        13.8671875,
+        11.9140625,
+        12.6953125
+      ]
+    },
+    "paired_swap": {
+      "percent": 72.91666666666667,
+      "correct": 1120,
+      "questions": 1536,
+      "per_seed_percent": [
+        98.6328125,
+        55.078125,
+        65.0390625
+      ]
+    },
+    "pipeline_paired_search": {
+      "percent": 71.35416666666667,
+      "correct": 1096,
+      "questions": 1536,
+      "per_seed_percent": [
+        96.6796875,
+        53.3203125,
+        64.0625
+      ]
+    },
+    "pipeline_text_search": {
+      "percent": 71.61458333333333,
+      "correct": 1100,
+      "questions": 1536,
+      "per_seed_percent": [
+        97.0703125,
+        53.3203125,
+        64.453125
+      ]
+    },
+    "question_only": {
+      "percent": 11.393229166666666,
+      "correct": 175,
+      "questions": 1536,
+      "per_seed_percent": [
+        12.890625,
+        10.15625,
+        11.1328125
+      ]
+    },
+    "reverse_affine": {
+      "percent": 83.7890625,
+      "correct": 1287,
+      "questions": 1536,
+      "per_seed_percent": [
+        100.0,
+        58.0078125,
+        93.359375
+      ]
+    },
+    "reverse_mean": {
+      "percent": 11.848958333333334,
+      "correct": 182,
+      "questions": 1536,
+      "per_seed_percent": [
+        12.109375,
+        10.15625,
+        13.28125
+      ]
+    },
+    "reverse_paired": {
+      "percent": 84.30989583333333,
+      "correct": 1295,
+      "questions": 1536,
+      "per_seed_percent": [
+        100.0,
+        56.640625,
+        96.2890625
+      ]
+    },
+    "reverse_shuffled": {
+      "percent": 10.807291666666666,
+      "correct": 166,
+      "questions": 1536,
+      "per_seed_percent": [
+        6.4453125,
+        11.71875,
+        14.2578125
+      ]
+    },
+    "roundtrip_english": {
+      "percent": 72.65625,
+      "correct": 1116,
+      "questions": 1536,
+      "per_seed_percent": [
+        99.0234375,
+        55.078125,
+        63.8671875
+      ]
+    },
+    "roundtrip_formal": {
+      "percent": 86.1328125,
+      "correct": 1323,
+      "questions": 1536,
+      "per_seed_percent": [
+        100.0,
+        58.7890625,
+        99.609375
+      ]
+    },
+    "shuffled_swap": {
+      "percent": 13.8671875,
+      "correct": 213,
+      "questions": 1536,
+      "per_seed_percent": [
+        15.4296875,
+        10.7421875,
+        15.4296875
+      ]
+    },
+    "wrong_witness": {
+      "percent": 12.109375,
+      "correct": 186,
+      "questions": 1536,
+      "per_seed_percent": [
+        12.109375,
+        10.546875,
+        13.671875
+      ]
+    }
+  },
+  "pretrained": {
+    "affine": {
+      "percent": 12.5,
+      "correct": 72,
+      "questions": 576,
+      "per_seed_percent": [
+        12.5,
+        12.5,
+        12.5
+      ]
+    },
+    "graph_only": {
+      "percent": 12.5,
+      "correct": 72,
+      "questions": 576,
+      "per_seed_percent": [
+        12.5,
+        12.5,
+        12.5
+      ]
+    },
+    "math_native": {
+      "percent": 9.375,
+      "correct": 54,
+      "questions": 576,
+      "per_seed_percent": [
+        9.375,
+        9.375,
+        9.375
+      ]
+    },
+    "math_round_trip": {
+      "percent": 11.284722222222221,
+      "correct": 65,
+      "questions": 576,
+      "per_seed_percent": [
+        9.895833333333332,
+        11.979166666666668,
+        11.979166666666668
+      ]
+    },
+    "mean": {
+      "percent": 11.979166666666666,
+      "correct": 69,
+      "questions": 576,
+      "per_seed_percent": [
+        11.979166666666668,
+        11.979166666666668,
+        11.979166666666668
+      ]
+    },
+    "paired": {
+      "percent": 13.368055555555555,
+      "correct": 77,
+      "questions": 576,
+      "per_seed_percent": [
+        14.0625,
+        13.020833333333334,
+        13.020833333333334
+      ]
+    },
+    "proof_text": {
+      "percent": 15.625,
+      "correct": 90,
+      "questions": 576,
+      "per_seed_percent": [
+        15.625,
+        15.625,
+        15.625
+      ]
+    },
+    "reverse_affine": {
+      "percent": 10.9375,
+      "correct": 63,
+      "questions": 576,
+      "per_seed_percent": [
+        10.9375,
+        10.9375,
+        10.9375
+      ]
+    },
+    "reverse_mean": {
+      "percent": 11.979166666666666,
+      "correct": 69,
+      "questions": 576,
+      "per_seed_percent": [
+        11.979166666666668,
+        11.979166666666668,
+        11.979166666666668
+      ]
+    },
+    "reverse_paired": {
+      "percent": 10.590277777777779,
+      "correct": 61,
+      "questions": 576,
+      "per_seed_percent": [
+        10.416666666666668,
+        9.895833333333332,
+        11.458333333333332
+      ]
+    },
+    "reverse_shuffled": {
+      "percent": 11.979166666666666,
+      "correct": 69,
+      "questions": 576,
+      "per_seed_percent": [
+        11.979166666666668,
+        11.979166666666668,
+        11.979166666666668
+      ]
+    },
+    "shuffled": {
+      "percent": 11.979166666666666,
+      "correct": 69,
+      "questions": 576,
+      "per_seed_percent": [
+        11.979166666666668,
+        11.979166666666668,
+        11.979166666666668
+      ]
+    }
+  },
+  "exploratory_unseen_exact_named_path": {
+    "n_graphs": 164,
+    "reader": {
+      "affine": {
+        "percent": 71.64634146341463,
+        "correct": 705,
+        "questions": 984,
+        "per_seed_percent": [
+          97.5609756097561,
+          54.57317073170732,
+          62.80487804878049
+        ]
+      },
+      "english_proof_text_native": {
+        "percent": 72.2560975609756,
+        "correct": 711,
+        "questions": 984,
+        "per_seed_percent": [
+          99.08536585365853,
+          54.57317073170732,
+          63.109756097560975
+        ]
+      },
+      "formal_native": {
+        "percent": 100.0,
+        "correct": 984,
+        "questions": 984,
+        "per_seed_percent": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "mean_state": {
+        "percent": 12.90650406504065,
+        "correct": 127,
+        "questions": 984,
+        "per_seed_percent": [
+          14.329268292682926,
+          11.585365853658537,
+          12.804878048780488
+        ]
+      },
+      "paired_swap": {
+        "percent": 72.15447154471545,
+        "correct": 710,
+        "questions": 984,
+        "per_seed_percent": [
+          98.78048780487805,
+          54.57317073170732,
+          63.109756097560975
+        ]
+      },
+      "pipeline_paired_search": {
+        "percent": 70.32520325203252,
+        "correct": 692,
+        "questions": 984,
+        "per_seed_percent": [
+          96.34146341463415,
+          52.743902439024396,
+          61.890243902439025
+        ]
+      },
+      "pipeline_text_search": {
+        "percent": 70.52845528455285,
+        "correct": 694,
+        "questions": 984,
+        "per_seed_percent": [
+          96.64634146341463,
+          52.743902439024396,
+          62.19512195121951
+        ]
+      },
+      "question_only": {
+        "percent": 10.975609756097562,
+        "correct": 108,
+        "questions": 984,
+        "per_seed_percent": [
+          12.5,
+          10.365853658536585,
+          10.060975609756099
+        ]
+      },
+      "reverse_affine": {
+        "percent": 83.130081300813,
+        "correct": 818,
+        "questions": 984,
+        "per_seed_percent": [
+          100.0,
+          57.92682926829268,
+          91.46341463414635
+        ]
+      },
+      "reverse_mean": {
+        "percent": 12.804878048780488,
+        "correct": 126,
+        "questions": 984,
+        "per_seed_percent": [
+          13.109756097560975,
+          11.585365853658537,
+          13.719512195121952
+        ]
+      },
+      "reverse_paired": {
+        "percent": 83.73983739837398,
+        "correct": 824,
+        "questions": 984,
+        "per_seed_percent": [
+          100.0,
+          56.40243902439024,
+          94.8170731707317
+        ]
+      },
+      "reverse_shuffled": {
+        "percent": 10.264227642276422,
+        "correct": 101,
+        "questions": 984,
+        "per_seed_percent": [
+          6.402439024390244,
+          12.195121951219512,
+          12.195121951219512
+        ]
+      },
+      "roundtrip_english": {
+        "percent": 71.7479674796748,
+        "correct": 706,
+        "questions": 984,
+        "per_seed_percent": [
+          99.08536585365853,
+          54.57317073170732,
+          61.58536585365854
+        ]
+      },
+      "roundtrip_formal": {
+        "percent": 86.3821138211382,
+        "correct": 850,
+        "questions": 984,
+        "per_seed_percent": [
+          100.0,
+          59.756097560975604,
+          99.39024390243902
+        ]
+      },
+      "shuffled_swap": {
+        "percent": 13.922764227642276,
+        "correct": 137,
+        "questions": 984,
+        "per_seed_percent": [
+          16.158536585365855,
+          9.75609756097561,
+          15.853658536585366
+        ]
+      },
+      "wrong_witness": {
+        "percent": 11.6869918699187,
+        "correct": 115,
+        "questions": 984,
+        "per_seed_percent": [
+          10.975609756097562,
+          10.670731707317072,
+          13.414634146341465
+        ]
+      }
+    }
+  },
+  "paired_differences": {
+    "search_learned_minus_uniform": {
+      "graphs": 256,
+      "estimate_pp": 18.098958333333332,
+      "percentile_95_pp": [
+        14.973958333333332,
+        21.354166666666664
+      ]
+    },
+    "reader_minus_english_proof_text_native": {
+      "graphs": 256,
+      "estimate_pp": -0.1953125,
+      "percentile_95_pp": [
+        -0.78125,
+        0.390625
+      ]
+    },
+    "reader_minus_affine": {
+      "graphs": 256,
+      "estimate_pp": 0.7161458333333334,
+      "percentile_95_pp": [
+        0.13020833333333331,
+        1.3020833333333333
+      ]
+    },
+    "reader_minus_shuffled_swap": {
+      "graphs": 256,
+      "estimate_pp": 59.04947916666667,
+      "percentile_95_pp": [
+        57.291666666666664,
+        60.87239583333333
+      ]
+    },
+    "reader_minus_question_only": {
+      "graphs": 256,
+      "estimate_pp": 61.5234375,
+      "percentile_95_pp": [
+        59.70052083333333,
+        63.346354166666664
+      ]
+    },
+    "pipeline_minus_pipeline_text_search": {
+      "graphs": 256,
+      "estimate_pp": -0.26041666666666663,
+      "percentile_95_pp": [
+        -0.8463541666666666,
+        0.32552083333333337
+      ]
+    },
+    "pretrained_minus_proof_text": {
+      "graphs": 96,
+      "estimate_pp": -2.256944444444444,
+      "percentile_95_pp": [
+        -5.034722222222223,
+        0.34722222222222215
+      ]
+    },
+    "pretrained_minus_affine": {
+      "graphs": 96,
+      "estimate_pp": 0.8680555555555556,
+      "percentile_95_pp": [
+        -1.7361111111111116,
+        3.472222222222223
+      ]
+    },
+    "pretrained_minus_shuffled": {
+      "graphs": 96,
+      "estimate_pp": 1.3888888888888888,
+      "percentile_95_pp": [
+        0.1736111111111111,
+        2.9513888888888884
+      ]
+    },
+    "pretrained_minus_graph_only": {
+      "graphs": 96,
+      "estimate_pp": 0.8680555555555555,
+      "percentile_95_pp": [
+        -2.083333333333333,
+        3.819444444444444
+      ]
+    }
+  }
+}

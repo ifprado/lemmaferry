@@ -1,0 +1,40 @@
+{
+  "search_rows": 768,
+  "improvement_events": 3006,
+  "distinct_improved_proofs": 799,
+  "search_scores_checked": 36,
+  "reader": {
+    "graphs": 256,
+    "rows": 1536,
+    "arms": 16,
+    "predictions_checked": 24576
+  },
+  "frozen": {
+    "graphs": 96,
+    "rows": 576,
+    "arms": 12,
+    "predictions_checked": 6912
+  },
+  "lean": {
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "declarations_sha256": "221db7317a07cea2bac563cb470f3ef01310a7674afb55526ba51bed3eede7bd",
+    "graphs": 1408,
+    "certificates": 3772,
+    "zero_axiom_certificates_by_split": {
+      "train": 2403,
+      "val": 289,
+      "test": 1080
+    },
+    "trace_certificates_by_split": {
+      "train": 2403,
+      "val": 289,
+      "test": 597
+    },
+    "extra_path_submissions_by_split": {
+      "train": 0,
+      "val": 0,
+      "test": 799
+    },
+    "negative_control_rejected": true
+  }
+}
